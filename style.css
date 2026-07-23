@@ -1,0 +1,299 @@
+/* ==========================================================================
+   1. RESET E ESTILOS GERAIS
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+body {
+    background: #19181d;
+    background-image: radial-gradient(#2c2a33 1px, transparent 0);
+    background-size: 24px 24px;
+    color: #2b2b2b;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   2. CABEÇALHO / MENU SUPERIOR
+   ========================================================================== */
+.main-header {
+    background-color: #111116;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #e63946;
+}
+
+.main-header nav button {
+    background: transparent;
+    border: 1px solid transparent;
+    color: #fff;
+    padding: 8px 16px;
+    margin-left: 5px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.main-header nav button:hover {
+    border-color: #e63946;
+    color: #e63946;
+}
+
+/* ==========================================================================
+   3. CONTAINER PRINCIPAL E LIVRO
+   ========================================================================== */
+.book-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+#book {
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+#book:active {
+    cursor: grabbing;
+}
+
+/* Trava estrita para evitar reações ao passar o mouse por cima */
+#book.no-hover .stpageflip--corner,
+#book.no-hover .page {
+    pointer-events: none !important;
+}
+
+/* ==========================================================================
+   4. ESTILIZAÇÃO E TEXTURA DAS PÁGINAS
+   ========================================================================== */
+.page {
+    background-color: #f7f3e9;
+    background-image: 
+        radial-gradient(circle, rgba(0, 0, 0, 0.015) 1px, transparent 0),
+        linear-gradient(to right, rgba(0, 0, 0, 0.03), transparent 20%, transparent 80%, rgba(0, 0, 0, 0.03));
+    background-size: 8px 8px, 100% 100%;
+    border: none;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Sombra da Lombada (Efeito de dobra no meio do livro) */
+.page-left {
+    box-shadow: inset -15px 0 20px -10px rgba(0, 0, 0, 0.15);
+}
+
+.page-right {
+    box-shadow: inset 15px 0 20px -10px rgba(0, 0, 0, 0.15);
+}
+
+.page-content {
+    padding: 40px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.page-number {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    font-size: 0.85rem;
+    color: #8c8577;
+    font-style: italic;
+}
+
+h2 {
+    color: #2c221e;
+    margin-bottom: 8px;
+    font-weight: normal;
+}
+
+hr {
+    border: 0;
+    height: 2px;
+    background: #e63946;
+    margin-bottom: 20px;
+    width: 50px;
+}
+
+p {
+    line-height: 1.7;
+    margin-bottom: 15px;
+    color: #3d3731;
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   5. CAPA DO LIVRO
+   ========================================================================== */
+.page-cover {
+    background: 
+        radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 0),
+        linear-gradient(135deg, #1a1921 0%, #0d0d12 100%);
+    background-size: 4px 4px, 100% 100%;
+    border: none;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.8);
+    color: #fff;
+}
+
+.cover-content {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border: 2px dashed rgba(230, 57, 70, 0.4);
+    margin: 15px;
+    height: calc(100% - 30px);
+}
+
+.cover-content h1 {
+    font-size: 2.6rem;
+    color: #e63946;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.cover-content h2 {
+    color: #ccc;
+    font-weight: 300;
+    font-size: 1.1rem;
+    margin-top: 5px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.cover-decoration {
+    width: 60px;
+    height: 3px;
+    background-color: #e63946;
+    margin: 25px 0;
+}
+
+.cover-content p {
+    color: #aaa;
+}
+
+.cover-content small {
+    margin-top: 30px;
+    color: #777;
+    font-style: italic;
+}
+
+/* ==========================================================================
+   6. PONTOS TURÍSTICOS (CARDS) E PERFIL
+   ========================================================================== */
+.cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.card {
+    background-color: #efebe2;
+    padding: 12px;
+    border-radius: 4px;
+    border: 1px solid #e0d8c8;
+    border-left: 3px solid #e63946;
+}
+
+.card h3 {
+    font-size: 0.95rem;
+    margin-bottom: 5px;
+    color: #111;
+}
+
+.card p {
+    font-size: 0.8rem;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.profile-box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.profile-info h3 {
+    font-size: 1.05rem;
+    color: #111;
+    margin-bottom: 2px;
+}
+
+.profile-role {
+    font-size: 0.8rem;
+    color: #e63946;
+    font-family: 'Segoe UI', sans-serif;
+    font-weight: 600;
+}
+
+.avatar-placeholder {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #e63946;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   7. RODAPÉ E RESPONSIVIDADE
+   ========================================================================== */
+.main-footer {
+    background-color: #111116;
+    color: #777;
+    text-align: center;
+    padding: 15px;
+    font-size: 0.85rem;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+@media (max-width: 768px) {
+    .main-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-content {
+        padding: 20px;
+    }
+}

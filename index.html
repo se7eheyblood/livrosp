@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>São Paulo - Guia Virtual em Livro</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Biblioteca StPageFlip -->
+    <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header class="main-header">
+        <div class="logo">SP <span>Virtual</span></div>
+        <nav>
+            <button onclick="irParaPagina(0)">Capa</button>
+            <button onclick="irParaPagina(1)">História</button>
+            <button onclick="irParaPagina(2)">Turismo</button>
+            <button onclick="irParaPagina(3)">Quem Somos</button>
+        </nav>
+    </header>
+
+    <!-- Container do Livro -->
+    <main class="book-container">
+        <div id="book">
+            
+            <!-- PÁGINA 1: CAPA -->
+            <div class="page page-cover">
+                <div class="page-content cover-content">
+                    <h1>São Paulo</h1>
+                    <h2>A Metrópole que Nunca Para</h2>
+                    <div class="cover-decoration"></div>
+                    <p>Um guia interativo pela história, cultura e turismo da maior cidade do Brasil.</p>
+                    <small>Clique, segure e arraste para folhear</small>
+                </div>
+            </div>
+
+            <!-- PÁGINA 2: HISTÓRIA -->
+            <div class="page page-left">
+                <div class="page-content">
+                    <span class="page-number">2</span>
+                    <h2>História & Evolução</h2>
+                    <hr>
+                    <p>Fundada em 25 de janeiro de 1554 por padres jesuítas, entre eles Manuel da Nóbrega e José de Anchieta, a cidade começou como o pequeno Colégio dos Jesuítas no alto de uma colina.</p>
+                    <p>Durante séculos, São Paulo permaneceu modesta. Sua grande transformação começou no final do século XIX com o <strong>ciclo do café</strong> e a chegada de milhões de imigrantes italianos, japoneses, portugueses e sírio-libaneses.</p>
+                    <p>Hoje, São Paulo é o centro financeiro da América Latina, abrigando mais de 12 milhões de habitantes e uma diversidade cultural única no mundo.</p>
+                </div>
+            </div>
+
+            <!-- PÁGINA 3: PONTOS TURÍSTICOS -->
+            <div class="page page-right">
+                <div class="page-content">
+                    <span class="page-number">3</span>
+                    <h2>Pontos Turísticos</h2>
+                    <hr>
+                    <div class="cards-grid">
+                        <div class="card">
+                            <h3>Avenida Paulista</h3>
+                            <p>O coração financeiro e cultural da cidade, fechado para carros aos domingos.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Parque Ibirapuera</h3>
+                            <p>O pulmão verde de SP, repleto de museus, lagos e áreas de lazer.</p>
+                        </div>
+                        <div class="card">
+                            <h3>MASP</h3>
+                            <p>Museu de Arte de São Paulo, famoso por sua arquitetura suspensa marcante.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Mercado Municipal</h3>
+                            <p>Famoso pelo tradicional sanduíche de mortadela e frutas exóticas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PÁGINA 4: QUEM SOMOS -->
+            <div class="page page-left">
+                <div class="page-content">
+                    <span class="page-number">4</span>
+                    <h2>Quem Somos</h2>
+                    <hr>
+                    <div class="profile-box">
+                        <div class="avatar-placeholder">HC</div>
+                        <div class="profile-info">
+                            <h3>Henrique Souza Caparroz</h3>
+                            <span class="profile-role">Desenvolvedor Frontend Júnior</span>
+                        </div>
+                    </div>
+                    <p>Olá! Meu nome é <strong>Henrique Souza Caparroz</strong>, estudante e entusiasta da programação e do desenvolvimento de software.</p>
+                    <p>Este guia virtual foi desenvolvido por mim como parte da minha jornada de aprendizado na criação de interfaces modernas, interativas e focadas na melhor experiência do usuário.</p>
+                    <p>Em constante evolução, busco aprimorar minhas habilidades em tecnologias web (HTML, CSS e JavaScript), explorando novas ideias e construindo soluções criativas. Fique à vontade para explorar e entrar em contato!</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="main-footer">
+        <p>&copy; 2026 - Guia São Paulo. Desenvolvido com HTML, CSS e JavaScript por Henrique Souza Caparroz.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
